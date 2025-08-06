@@ -1,0 +1,280 @@
+# Create a single HTML file with all styles and scripts inline so user doesn't need to add anything manually
+
+single_file_html = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ritesh Store - All in One</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 1rem 0.5rem;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1rem;
+    }
+    .logo {
+      height: 40px;
+    }
+    .search-bar {
+      flex: 1;
+      margin: 0 1rem;
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: none;
+    }
+    .cart-icon {
+      font-size: 1.5rem;
+      color: white;
+      text-decoration: none;
+    }
+    nav {
+      text-align: center;
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+    }
+    main {
+      padding: 2rem;
+    }
+    .banner {
+      background-color: #ffe600;
+      color: #000;
+      padding: 1rem;
+      text-align: center;
+      font-weight: bold;
+      border-radius: 5px;
+      margin-bottom: 2rem;
+    }
+    .category-list {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .category {
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1.2rem;
+    }
+    .product-container {
+      display: flex;
+      gap: 2rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-top: 2rem;
+    }
+    .product-image img {
+      width: 300px;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+    .product-details {
+      max-width: 400px;
+    }
+    .price {
+      font-size: 1.5rem;
+      color: #e60000;
+    }
+    .original-price {
+      text-decoration: line-through;
+      color: grey;
+      margin-left: 10px;
+    }
+    .discount {
+      color: green;
+      margin-left: 10px;
+    }
+    .options {
+      margin-top: 1rem;
+    }
+    .options label {
+      display: block;
+      margin: 0.5rem 0 0.3rem;
+    }
+    .options button {
+      margin-right: 10px;
+      padding: 0.5rem 1rem;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+      background-color: white;
+      cursor: pointer;
+    }
+    .options button:hover {
+      background-color: #007bff;
+      color: white;
+    }
+    .add-to-cart {
+      margin-top: 2rem;
+      padding: 1rem 2rem;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .cod {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    .summary {
+      margin-top: 2rem;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 5px;
+    }
+    .place-order {
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 1rem;
+    }
+    .whatsapp {
+      margin-top: 1rem;
+      display: block;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+    .cart-item {
+      background: white;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <img src="https://via.placeholder.com/80x40?text=Logo" alt="Logo" class="logo" />
+      <input type="text" placeholder="Search products..." class="search-bar" />
+      <a href="#" class="cart-icon" onclick="showCart()">🛒</a>
+    </div>
+    <nav>
+      <a href="#" onclick="showHome()">Home</a>
+      <a href="#" onclick="showProduct()">Product</a>
+      <a href="#" onclick="showCart()">Cart</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Dynamic content here -->
+  </main>
+
+  <script>
+    function showHome() {
+      document.getElementById("main-content").innerHTML = `
+        <section class="banner">
+          <h2>🔥 50% OFF on All T-Shirts – Limited Time Offer! 🔥</h2>
+        </section>
+        <section class="categories">
+          <h3>Shop by Category</h3>
+          <div class="category-list">
+            <div class="category">👕 T-Shirts</div>
+            <div class="category">👟 Shoes</div>
+            <div class="category">⌚ Watches</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function showProduct() {
+      document.getElementById("main-content").innerHTML = `
+        <div class="product-container">
+          <div class="product-image">
+            <img src="https://via.placeholder.com/300x300.png?text=T-Shirt" alt="T-Shirt" onclick="zoomImage(this)">
+          </div>
+          <div class="product-details">
+            <h2>Stylish Men's T-Shirt</h2>
+            <div class="price">₹499 <span class="original-price">₹999</span><span class="discount">(50% OFF)</span></div>
+            <div class="options">
+              <label>Size:</label>
+              <button>S</button><button>M</button><button>L</button><button>XL</button>
+            </div>
+            <div class="options">
+              <label>Color:</label>
+              <button>Blue</button><button>Black</button><button>Red</button>
+            </div>
+            <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+            <div class="cod">✅ Cash on Delivery Available</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      let itemsHtml = cart.map(item => `
+        <div class="cart-item">
+          <span>${item.name}</span>
+          <span>₹${item.price}</span>
+        </div>`).join("");
+
+      if (!itemsHtml) {
+        itemsHtml = "<p>Your cart is empty.</p>";
+      }
+
+      document.getElementById("main-content").innerHTML = `
+        <h2>Your Cart</h2>
+        ${itemsHtml}
+        <div class="summary">
+          <p><strong>Total:</strong> ₹${total}</p>
+          <p><strong>Shipping:</strong> ₹50</p>
+          <p><strong>Grand Total:</strong> ₹${total + 50}</p>
+          <button class="place-order">Place Order</button>
+          <a class="whatsapp" href="https://wa.me/?text=I want to confirm my order from Ritesh Store">📱 Confirm on WhatsApp</a>
+        </div>
+      `;
+    }
+
+    function addToCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name: "Stylish Men's T-Shirt", price: 499 });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("T-Shirt added to cart!");
+    }
+
+    function zoomImage(img) {
+      img.style.transform = "scale(1.5)";
+      img.style.transition = "transform 0.3s ease";
+    }
+
+    // Load home on first load
+    showHome();
+  </script>
+</body>
+</html>
+"""
+
+# Save this as a single HTML file
+single_file_path = "/mnt/data/Ritesh_Ecommerce_Single_File.html"
+Path(single_file_path).write_text(single_file_html)
+
+single_file_path

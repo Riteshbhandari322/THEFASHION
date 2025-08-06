@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cart-item {
+      background: white;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .summary {
+      margin-top: 2rem;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 5px;
+    }
+    .place-order {
+      margin-top: 1rem;
+      padding: 1rem;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      font-size: 1rem;
+    }
+    .whatsapp {
+      margin-top: 1rem;
+      display: block;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="cart-items"></div>
+    <div class="summary">
+      <p><strong>Total:</strong> ₹<span id="total">0</span></p>
+      <p><strong>Shipping:</strong> ₹50</p>
+      <p><strong>Grand Total:</strong> ₹<span id="grand-total">0</span></p>
+      <button class="place-order">Place Order</button>
+      <a class="whatsapp" href="https://wa.me/?text=I want to confirm my order from Ritesh Store">📱 Confirm on WhatsApp</a>
+    </div>
+  </main>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartContainer = document.getElementById("cart-items");
+    const totalSpan = document.getElementById("total");
+    const grandTotalSpan = document.getElementById("grand-total");
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+    } else {
+      cart.forEach((item, index) => {
+        total += item.price;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <span>${item.name}</span>
+          <span>₹${item.price}</span>
+        `;
+        cartContainer.appendChild(div);
+      });
+    }
+
+    totalSpan.textContent = total;
+    grandTotalSpan.textContent = total + 50;
+  </script>
+</body>
+</html>

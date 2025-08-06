@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>T-Shirt - Ritesh Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .product-container {
+      display: flex;
+      gap: 2rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+    }
+    .product-image img {
+      width: 300px;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+    .product-details {
+      max-width: 400px;
+    }
+    .price {
+      font-size: 1.5rem;
+      color: #e60000;
+    }
+    .original-price {
+      text-decoration: line-through;
+      color: grey;
+      margin-left: 10px;
+    }
+    .discount {
+      color: green;
+      margin-left: 10px;
+    }
+    .options {
+      margin-top: 1rem;
+    }
+    .options label {
+      display: block;
+      margin: 0.5rem 0 0.3rem;
+    }
+    .options button {
+      margin-right: 10px;
+      padding: 0.5rem 1rem;
+      border: 1px solid #007bff;
+      border-radius: 5px;
+      background-color: white;
+      cursor: pointer;
+    }
+    .options button:hover {
+      background-color: #007bff;
+      color: white;
+    }
+    .add-to-cart {
+      margin-top: 2rem;
+      padding: 1rem 2rem;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .cod {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ritesh Store</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="product-container">
+      <div class="product-image">
+        <img src="images/tshirt-model.jpg" alt="T-Shirt" onclick="zoomImage(this)">
+      </div>
+      <div class="product-details">
+        <h2>Stylish Men's T-Shirt</h2>
+        <div class="price">₹499 <span class="original-price">₹999</span><span class="discount">(50% OFF)</span></div>
+        <div class="options">
+          <label>Size:</label>
+          <button>S</button><button>M</button><button>L</button><button>XL</button>
+        </div>
+        <div class="options">
+          <label>Color:</label>
+          <button>Blue</button><button>Black</button><button>Red</button>
+        </div>
+        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+        <div class="cod">✅ Cash on Delivery Available</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function zoomImage(img) {
+      img.style.transform = "scale(1.5)";
+      img.style.transition = "transform 0.3s ease";
+    }
+
+    function addToCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name: "Stylish Men's T-Shirt", price: 499 });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("T-Shirt added to cart!");
+    }
+  </script>
+</body>
+</html>
